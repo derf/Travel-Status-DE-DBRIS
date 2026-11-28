@@ -283,6 +283,7 @@ my %ice_name = (
 	9028 => 'Freistaat Sachsen',
 	9041 => 'Baden-Württemberg',
 	9046 => 'Female ICE',
+	9047 => 'Bergen auf Rügen',
 	9048 => 'Karlsruhe',
 	9050 => 'Metropole Ruhr',
 	9201 => 'Hannover',
