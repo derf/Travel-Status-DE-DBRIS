@@ -301,6 +301,7 @@ my %ice_name = (
 	9220 => 'Steiermark',
 	9222 => 'Quedlinburg',
 	9223 => '75 Jahre Bundespolizei',
+	9224 => 'Homburg/Saar'
 	9226 => 'Schwäbisch Hall',
 	9228 => 'Potsdam',
 	9229 => 'Zwickau',
