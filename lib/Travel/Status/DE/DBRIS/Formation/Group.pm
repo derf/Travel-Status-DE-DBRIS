@@ -307,6 +307,7 @@ my %ice_name = (
 	9228 => 'Potsdam',
 	9229 => 'Zwickau',
 	9230 => 'Kassel',
+	9231 => 'Bitterfeld-Wolfen',
 	9232 => 'Mannheim',
 	9233 => 'Riesa',
 	9234 => 'Ruhr',
