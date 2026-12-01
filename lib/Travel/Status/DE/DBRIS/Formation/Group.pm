@@ -289,6 +289,7 @@ my %ice_name = (
 	9201 => 'Hannover',
 	9202 => 'Schleswig-Holstein',
 	9203 => 'Stendal',
+	9204 => 'Marburg/Lahn',
 	9205 => 'Biosphärengebiet Schwäbische Alb',
 	9206 => 'Dessau',
 	9207 => 'Altenbeken',
