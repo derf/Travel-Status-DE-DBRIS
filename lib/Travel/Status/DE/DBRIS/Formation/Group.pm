@@ -375,7 +375,9 @@ my %model_name = (
 	'557'	   => [ 'CAF Civity',		   'BR 557' ],
 	'563'      => [ 'Mireo Plus B',        'BR 563' ],
 	'564'	   => [ 'Mireo Smart Plus B',  'BR 564' ],
+	'609'	   => [ 'Integral',			   'BR 609' ],
 	'612'      => [ 'RegioSwinger',        'BR 612' ],
+	'615'	   => [ 'Itino',			   'BR 615' ],
 	'620'      => [ 'LINT 81',             'BR 620' ],
 	'622'      => [ 'LINT 54',             'BR 622' ],
 	'623'      => [ 'LINT 41',             'BR 623' ],
@@ -387,6 +389,7 @@ my %model_name = (
 	'642'      => [ 'Desiro Classic',      'BR 642' ],
 	'643'      => [ 'TALENT',              'BR 643' ],
 	'644'      => [ 'TALENT',              'BR 644' ],
+	'646'	   => [ 'Stadler GTW',		   'BR 646' ],
 	'648'      => [ 'LINT 41',             'BR 648' ],
 	'650'      => [ 'Regio-Shuttle RS1',   'BR 650' ],
 	'4746'	   => [ 'Desiro ML',		   'BR 4746' ],
@@ -530,7 +533,9 @@ sub parse_model {
 		'557'	   => 0,
 		'563'      => 0,
 		'564'	   => 0,
+		'609'	   => 0,
 		'612'      => 0,
+		'615'	   => 0,
 		'620'      => 0,
 		'622'      => 0,
 		'623'      => 0,
@@ -542,6 +547,7 @@ sub parse_model {
 		'642'      => 0,
 		'643'      => 0,
 		'644'      => 0,
+		'646'	   => 0,
 		'648'      => 0,
 		'650'      => 0,
 		'4746'	   => 0,
@@ -721,8 +727,14 @@ sub parse_model {
 			elsif ( $carriage->model == 564 ) {
 				$ml{'564'}++;
 			}
+			elsif ( $carriage->model == 609 ) {
+				$ml{'609'}++;
+			}
 			elsif ( $carriage->model == 612 ) {
 				$ml{'612'}++;
+			}
+			elsif ( $carriage->model == 615 ) {
+				$ml{'615'}++;
 			}
 			elsif ( $carriage->model == 620 or $carriage->model == 621 ) {
 				$ml{'620'}++;
@@ -756,6 +768,9 @@ sub parse_model {
 			}
 			elsif ( $carriage->model == 644 or $carriage->model == 944 ) {
 				$ml{'644'}++;
+			}
+			elsif ( $carriage->model == 646 or $carriage->model == 946 ) {
+				$ml{'646'}++;
 			}
 			elsif ( $carriage->model == 648 ) {
 				$ml{'648'}++;
