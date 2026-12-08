@@ -28,7 +28,7 @@ my %ice_name = (
 	106  => 'Itzehoe',
 	107  => 'Plattling',
 	108  => 'Lichtenfels',
-	109	 => 'Lüneburg',
+	109  => 'Lüneburg',
 	110  => 'Gelsenkirchen',
 	111  => 'Nürnberg',
 	112  => 'Memmingen',
@@ -357,14 +357,14 @@ my %model_name = (
 	'1440'     => [ 'Coradia Continental', 'BR 1440' ],
 	'440'      => [ 'Coradia Continental', 'BR 440' ],
 	'442'      => [ 'TALENT 2',            'BR 442' ],
-	'6442'	   => [ 'TALENT 3',			   'BR 6442' ],
-	'8442'	   => [ 'TALENT 3',			   'BR 8442' ],
+	'6442'     => [ 'TALENT 3',            'BR 6442' ],
+	'8442'     => [ 'TALENT 3',            'BR 8442' ],
 	'445'      => [ 'Twindexx Vario',      'BR 445' ],
 	'446'      => [ 'Twindexx Vario',      'BR 446' ],
 	'445446'   => [ 'Stadler KISS',        'BR 445' ],
-	'452'	   => [ 'RegioCitadis',		   'BR 452' ],
-	'455'	   => [ 'CAF NEXIO',		   'BR 455' ],
-	'460'	   => [ 'Desiro ML',		   'BR 460' ],
+	'452'      => [ 'RegioCitadis',        'BR 452' ],
+	'455'      => [ 'CAF NEXIO',           'BR 455' ],
+	'460'      => [ 'Desiro ML',           'BR 460' ],
 	'462'      => [ 'Desiro HC',           'BR 462' ],
 	'463'      => [ 'Mireo',               'BR 463' ],
 	'464'      => [ 'Mireo Smart',         'BR 464' ],
@@ -372,12 +372,12 @@ my %model_name = (
 	'501'      => [ 'SMILE',               'RABe 501' ],
 	'503'      => [ 'Astoro',              'RABe 503' ],
 	'526'      => [ 'FLIRT Akku',          'BR 526' ],
-	'557'	   => [ 'CAF Civity',		   'BR 557' ],
+	'557'      => [ 'CAF Civity',          'BR 557' ],
 	'563'      => [ 'Mireo Plus B',        'BR 563' ],
-	'564'	   => [ 'Mireo Smart Plus B',  'BR 564' ],
-	'609'	   => [ 'Integral',			   'BR 609' ],
+	'564'      => [ 'Mireo Smart Plus B',  'BR 564' ],
+	'609'      => [ 'Integral',            'BR 609' ],
 	'612'      => [ 'RegioSwinger',        'BR 612' ],
-	'615'	   => [ 'Itino',			   'BR 615' ],
+	'615'      => [ 'Itino',               'BR 615' ],
 	'620'      => [ 'LINT 81',             'BR 620' ],
 	'622'      => [ 'LINT 54',             'BR 622' ],
 	'623'      => [ 'LINT 41',             'BR 623' ],
@@ -389,11 +389,11 @@ my %model_name = (
 	'642'      => [ 'Desiro Classic',      'BR 642' ],
 	'643'      => [ 'TALENT',              'BR 643' ],
 	'644'      => [ 'TALENT',              'BR 644' ],
-	'646'	   => [ 'Stadler GTW',		   'BR 646' ],
+	'646'      => [ 'Stadler GTW',         'BR 646' ],
 	'648'      => [ 'LINT 41',             'BR 648' ],
 	'650'      => [ 'Regio-Shuttle RS1',   'BR 650' ],
-	'4746'	   => [ 'Desiro ML',		   'BR 4746' ],
-	'4748'	   => [ 'Desiro ML',		   'BR 4748' ],
+	'4746'     => [ 'Desiro ML',           'BR 4746' ],
+	'4748'     => [ 'Desiro ML',           'BR 4748' ],
 	'IC2.TWIN' => ['IC 2 Twindexx'],
 	'IC2.KISS' => ['IC 2 KISS'],
 );
@@ -515,14 +515,14 @@ sub parse_model {
 		'1440'     => 0,
 		'440'      => 0,
 		'442'      => 0,
-		'6442'	   => 0,
-		'8442'	   => 0,
+		'6442'     => 0,
+		'8442'     => 0,
 		'445'      => 0,
 		'446'      => 0,
 		'445446'   => 0,
-		'452'	   => 0,
-		'455'	   => 0,
-		'460'	   => 0,
+		'452'      => 0,
+		'455'      => 0,
+		'460'      => 0,
 		'462'      => 0,
 		'463'      => 0,
 		'464'      => 0,
@@ -530,12 +530,12 @@ sub parse_model {
 		'501'      => 0,
 		'503'      => 0,
 		'526'      => 0,
-		'557'	   => 0,
+		'557'      => 0,
 		'563'      => 0,
-		'564'	   => 0,
-		'609'	   => 0,
+		'564'      => 0,
+		'609'      => 0,
 		'612'      => 0,
-		'615'	   => 0,
+		'615'      => 0,
 		'620'      => 0,
 		'622'      => 0,
 		'623'      => 0,
@@ -547,11 +547,11 @@ sub parse_model {
 		'642'      => 0,
 		'643'      => 0,
 		'644'      => 0,
-		'646'	   => 0,
+		'646'      => 0,
 		'648'      => 0,
 		'650'      => 0,
-		'4746'	   => 0,
-		'4748'	   => 0,
+		'4746'     => 0,
+		'4748'     => 0,
 		'IC2.TWIN' => 0,
 		'IC2.KISS' => 0,
 	);
@@ -640,63 +640,63 @@ sub parse_model {
 			elsif ( $carriage->model == 429 or $carriage->model == 829 ) {
 				$ml{'429'}++;
 			}
-			elsif ( $carriage->model4 eq '1430'
-				 or $carriage->model4 eq '1830' )
+			elsif ($carriage->model4 eq '1430'
+				or $carriage->model4 eq '1830' )
 			{
 				$ml{'1430'}++;
 			}
 			elsif ( $carriage->model == 430 or $carriage->model == 431 ) {
 				$ml{'430'}++;
 			}
-			elsif ( $carriage->model4 eq '1440'
-				 or $carriage->model4 eq '1441' )
+			elsif ($carriage->model4 eq '1440'
+				or $carriage->model4 eq '1441' )
 			{
 				$ml{'1440'}++;
 			}
-			elsif ( $carriage->model == 440
-				 or $carriage->model == 441
-				 or $carriage->model == 841 )
+			elsif ($carriage->model == 440
+				or $carriage->model == 441
+				or $carriage->model == 841 )
 			{
 				$ml{'440'}++;
 			}
-			elsif ( $carriage->model4 eq '6442'
-				 or $carriage->model4 eq '6443'
-				 or $carriage->model4 eq '6843' )
+			elsif ($carriage->model4 eq '6442'
+				or $carriage->model4 eq '6443'
+				or $carriage->model4 eq '6843' )
 			{
 				$ml{'6442'}++;
 			}
-			elsif ( $carriage->model4 eq '8442'
-				 or $carriage->model4 eq '8443'
-				 or $carriage->model4 eq '8843' )
+			elsif ($carriage->model4 eq '8442'
+				or $carriage->model4 eq '8443'
+				or $carriage->model4 eq '8843' )
 			{
 				$ml{'8442'}++;
 			}
-			elsif ( $carriage->model == 442
-				 or $carriage->model == 443
-				 or $carriage->model == 843 )
+			elsif ($carriage->model == 442
+				or $carriage->model == 443
+				or $carriage->model == 843 )
 			{
 				$ml{'442'}++;
 			}
 			elsif ( $carriage->model == 452 ) {
 				$ml{'452'}++;
 			}
-			elsif ( $carriage->model == 455 
-				 or $carriage->model == 456 )
+			elsif ($carriage->model == 455
+				or $carriage->model == 456 )
 			{
 				$ml{'455'}++;
 			}
-			elsif ( $carriage->model == 460
-				 or $carriage->model == 860 )
+			elsif ($carriage->model == 460
+				or $carriage->model == 860 )
 			{
 				$ml{'460'}++;
 			}
-			elsif ( $carriage->model == 462
-				 or $carriage->model == 862 )
+			elsif ($carriage->model == 462
+				or $carriage->model == 862 )
 			{
 				$ml{'462'}++;
 			}
-			elsif ( $carriage->model == 463
-				 or $carriage->model == 863 )
+			elsif ($carriage->model == 463
+				or $carriage->model == 863 )
 			{
 				$ml{'463'}++;
 			}
@@ -778,7 +778,7 @@ sub parse_model {
 			elsif ( $carriage->model == 650 ) {
 				$ml{'650'}++;
 			}
-			elsif ( $carriage->model4 eq '4746'
+			elsif ($carriage->model4 eq '4746'
 				or $carriage->model4 eq '7046' )
 			{
 				$ml{'4746'}++;
