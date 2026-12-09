@@ -1,0 +1,29 @@
+name: Perl Tests
+
+on:
+  push:
+    branches:
+      - '*'
+  pull_request:
+    branches:
+      - '*'
+
+jobs:
+  perl:
+    runs-on: ubuntu-latest
+    container:
+      image: perl:latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: perl -V
+        run: perl -V
+      - name: Install Dependencies
+        run: |
+          curl -fsSL --retry 3 --retry-delay 2 https://raw.githubusercontent.com/skaji/cpm/master/cpm | perl - install -g --show-build-log-on-failure
+          cpanm --notest Module::Build
+      - name: Prepare Build
+        run: perl Build.PL
+      - name: build
+        run: ./Build
+      - name: Run Tests
+        run: prove -l xt
