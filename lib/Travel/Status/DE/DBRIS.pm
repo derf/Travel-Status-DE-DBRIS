@@ -75,6 +75,7 @@ sub new {
 			'Origin'           => 'https://www.bahn.de',
 			'Referer'          => 'https://www.bahn.de/buchung/fahrplan/suche',
 			'User-Agent'       => $ua_str,
+			'Cookie'           => 'request_consent_v=4; S_IID=' . uuid4(),
 			'x-correlation-id' => uuid4() . '_' . uuid4(),
 		},
 	};
