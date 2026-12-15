@@ -273,6 +273,7 @@ my %ice_name = (
 	8020 => 'Amsterdam',
 	8022 => 'Waldecker Land',
 	8029 => 'Europa/Europe',
+	8035 => 'Arnhem',
 	8052 => '#45 Halfway. Full Speed',
 	8055 => 'Europa/Europe',
 	8059 => 'Limburg an der Lahn',
