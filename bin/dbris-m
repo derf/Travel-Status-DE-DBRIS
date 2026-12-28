@@ -802,9 +802,11 @@ Default: today.
 
 =item B<-j>, B<--with-jid> (departure monitor)
 
-Show JourneyID for each listed departure.
-These can be used to obtain details on individual trips with subsequent
-B<dbris-m> invocations.
+Show JourneyID for each listed departure. A JourneyID is a long string starting
+with C<< 2|#VN# >> that can be used to obtain details on individual trips with
+subsequent B<dbris-m> invocations. Example: After calling C<dbris-m -j
+I<stop>>, you can use C<dbris-m I<ID>> to obtain the full route of an
+individual departure.
 
 =item B<--json>
 
