@@ -185,7 +185,13 @@ else {
 if ( $date or $time ) {
 	my $dt = DateTime->now( time_zone => 'Europe/Berlin' );
 	if ($date) {
-		if ( $date
+		if ( $date eq 'tom' ) {
+			$dt->add( days => 1 );
+		}
+		elsif ( $date =~ m{ ^ (?<days> [+-]? \d+ ) $ }x ) {
+			$dt->add( days => $+{days} );
+		}
+		elsif ( $date
 			=~ m{ ^ (?<day> \d{1,2} ) [.] (?<month> \d{1,2} ) [.] (?<year> \d{4})? $ }x
 		  )
 		{
@@ -198,7 +204,7 @@ if ( $date or $time ) {
 			}
 		}
 		else {
-			say '--date must be specified as DD.MM.[YYYY]';
+			say '--date must be specified as DD.MM.[YYYY] or ±n';
 			exit 1;
 		}
 	}
@@ -795,9 +801,10 @@ set to C<< dumb >>. B<--colour=always> causes it to always use output
 formatting regardless of terminal setup, and B<--colour=never> disables any
 formatting. B<--colour=auto> restores the default behaviour.
 
-=item B<-d>, B<--date> I<DD.MM.[YYYY]> (departure monitor)
+=item B<-d>, B<--date> I<DD.MM.[YYYY]>|[B<+>|B<->]I<n> (departure monitor)
 
-Request departures on the specified date.
+Request departures on the specified date, or the specified amount of days
+before (B<->I<n>) or after (B<+>I<n>) today.
 Default: today.
 
 =item B<-j>, B<--with-jid> (departure monitor)
