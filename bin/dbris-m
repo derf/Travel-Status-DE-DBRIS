@@ -209,7 +209,18 @@ if ( $date or $time ) {
 		}
 	}
 	if ($time) {
-		if ( $time =~ m{ ^ (?<hour> \d{1,2} ) : (?<minute> \d{1,2} ) $ }x ) {
+		if ( $time =~ m{ ^ (?<minutes> [+-]? \d+ ) $ }x ) {
+			$dt->add( minutes => $+{minutes} );
+		}
+		elsif ( $time
+			=~ m{ ^ (?<sign> [+-] ) (?<hours> \d+ ) : (?<minutes> \d+ ) $ }x )
+		{
+			$dt->add(
+				hours   => $+{sign} . $+{hours},
+				minutes => $+{sign} . $+{minutes}
+			);
+		}
+		elsif ( $time =~ m{ ^ (?<hour> \d{1,2} ) : (?<minute> \d{1,2} ) $ }x ) {
 			$dt->set(
 				hour   => $+{hour},
 				minute => $+{minute},
@@ -217,7 +228,7 @@ if ( $date or $time ) {
 			);
 		}
 		else {
-			say '--time must be specified as HH:MM';
+			say '--time must be specified as HH:MM or ±[HH:]MM';
 			exit 1;
 		}
 	}
@@ -801,7 +812,7 @@ set to C<< dumb >>. B<--colour=always> causes it to always use output
 formatting regardless of terminal setup, and B<--colour=never> disables any
 formatting. B<--colour=auto> restores the default behaviour.
 
-=item B<-d>, B<--date> I<DD.MM.[YYYY]>|[B<+>|B<->]I<n> (departure monitor)
+=item B<-d>, B<--date> I<DD.MM.[YYYY]> | <B<+>|B<->>I<n> (departure monitor)
 
 Request departures on the specified date, or the specified amount of days
 before (B<->I<n>) or after (B<+>I<n>) today.
@@ -838,10 +849,11 @@ B<--cache> to re-enable it.
 Print unprocessed API response as JSON and exit.
 Useful for debugging and development purposes.
 
-=item B<-t>, B<--date> I<HH:MM> (departure monitor)
+=item B<-t>, B<--time> I<HH>:I<MM> | <B<+>|B<->>[I<HH>:]I<MM> (departure monitor)
 
-Request departures on or after the specified time.
-Default: now.
+Request departures either on or after the specified absolute time, or on or
+after the specified relative time (B<+>I<HH>:I<MM> or B<->I<HH>:I<MM>) from
+now. Default: now.
 
 =item B<-V>, B<--version>
 
